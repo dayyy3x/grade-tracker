@@ -367,7 +367,139 @@ html, body {
 /* ---------- Small helpers ---------- */
 .row-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
 
+/* ---------- Companion (floating buddy) ---------- */
+.companion {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 50;
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.companion-platform {
+  position: relative;
+  padding: 10px 10px 4px;
+}
+.companion-platform::after {
+  /* floor glow */
+  content: '';
+  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 72px; height: 10px;
+  background: radial-gradient(ellipse, var(--orange) 0%, transparent 70%);
+  opacity: 0.6;
+  animation: floor-pulse 2s ease-in-out infinite;
+}
+.companion-body {
+  width: 72px; height: 80px;
+  background: var(--ink);
+  position: relative;
+  animation: idle-float 2.2s ease-in-out infinite;
+  image-rendering: pixelated;
+}
+/* head — slightly brighter top block */
+.companion-body::before {
+  content: '';
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 36px;
+  background: var(--ink);
+  border-bottom: 2px solid var(--shadow);
+}
+/* eyes */
+.companion-eyes {
+  position: absolute; left: 14px; top: 14px;
+  width: 44px; height: 6px;
+  display: flex; justify-content: space-between;
+  animation: blink 4.3s steps(1) infinite;
+}
+.companion-eyes span {
+  width: 6px; height: 6px;
+  background: var(--orange);
+  box-shadow: 0 0 8px var(--yellow), 0 0 4px var(--orange);
+}
+/* chest circuit */
+.companion-chest {
+  position: absolute; left: 28px; bottom: 16px;
+  width: 16px; height: 16px;
+  animation: chest-pulse 1.8s ease-in-out infinite;
+}
+.companion-chest::before {
+  content: ''; position: absolute; left: 6px; top: 0;
+  width: 4px; height: 16px; background: var(--orange);
+  box-shadow: 0 0 6px var(--yellow);
+}
+.companion-chest::after {
+  content: ''; position: absolute; left: 0; top: 6px;
+  width: 16px; height: 4px; background: var(--orange);
+  box-shadow: 0 0 6px var(--yellow);
+}
+/* arm circuits */
+.companion-arms {
+  position: absolute; left: 0; top: 40px; width: 100%; height: 30px;
+  pointer-events: none;
+}
+.companion-arms::before, .companion-arms::after {
+  content: ''; position: absolute; top: 4px;
+  width: 4px; height: 24px; background: var(--orange);
+  box-shadow: 0 0 6px var(--yellow);
+}
+.companion-arms::before { left: 2px; }
+.companion-arms::after  { right: 2px; }
+
+.companion-label {
+  margin-top: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px; letter-spacing: 1px;
+  color: var(--ink);
+  background: var(--parchment);
+  padding: 4px 6px;
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.companion .burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.companion.levelup .burst { display: block; animation: burst .7s ease-out forwards; }
+.companion .burst::before {
+  content: ''; position: absolute; inset: -12px;
+  background: radial-gradient(circle, var(--yellow) 0%, var(--orange) 40%, transparent 70%);
+  opacity: 0.8;
+}
+
+@keyframes idle-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+@keyframes blink {
+  0%, 92%, 100% { opacity: 1; height: 6px; }
+  94%, 98%      { opacity: 1; height: 1px; }
+}
+@keyframes chest-pulse {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50%      { filter: brightness(1.4); transform: scale(1.08); }
+}
+@keyframes floor-pulse {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) scaleX(1); }
+  50%      { opacity: 0.7; transform: translateX(-50%) scaleX(1.15); }
+}
+@keyframes burst {
+  0%   { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
 /* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .companion { bottom: 16px; right: 12px; }
+  .companion-body { width: 54px; height: 60px; }
+  .companion-eyes { left: 10px; top: 10px; width: 34px; height: 5px; }
+  .companion-eyes span { width: 5px; height: 5px; }
+  .companion-chest { left: 20px; bottom: 12px; width: 12px; height: 12px; }
+  .companion-arms { top: 30px; height: 22px; }
+  .companion-arms::before, .companion-arms::after { width: 3px; height: 18px; }
+  .companion-label { font-size: 6px; }
+}
 @media (max-width: 720px) {
   .modules { grid-template-columns: 1fr; }
   .row-2 { grid-template-columns: 1fr; }
@@ -504,9 +636,33 @@ html, body {
 
 </div>
 
+<div class="companion" id="companion" title="your Grid Citizen · click to level up">
+  <div class="burst"></div>
+  <div class="companion-platform">
+    <div class="companion-body">
+      <div class="companion-eyes"><span></span><span></span></div>
+      <div class="companion-arms"></div>
+      <div class="companion-chest"></div>
+    </div>
+  </div>
+  <div class="companion-label" id="companion-label">PRODUCER · LV 3</div>
+</div>
+
 <script>
 document.querySelectorAll('.task').forEach(t => {
   t.addEventListener('click', () => t.classList.toggle('checked'));
+});
+let lv = 3;
+const comp = document.getElementById('companion');
+const compLabel = document.getElementById('companion-label');
+comp.addEventListener('click', () => {
+  if (comp.classList.contains('levelup')) return;
+  comp.classList.add('levelup');
+  setTimeout(() => {
+    lv++;
+    compLabel.textContent = `PRODUCER · LV ${lv}`;
+    comp.classList.remove('levelup');
+  }, 700);
 });
 document.querySelector('.tomorrow .add')?.addEventListener('click', () => {
   const li = document.createElement('li');
