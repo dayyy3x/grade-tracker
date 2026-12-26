@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF3E7">
+<title>Richh Minded Studio — Dashboard Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF3E7;
+  --parchment: #F2E8D0;
+  --orange: #FF6B1A;
+  --orange-deep: #CC4A00;
+  --yellow: #FFD166;
+  --caramel: #B8743A;
+  --ink: #2B1D14;
+  --shadow: #5A3821;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+img, svg { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 16px 16px, var(--orange) 1px, transparent 1.5px),
+    linear-gradient(to right, rgba(43,29,20,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43,29,20,0.06) 1px, transparent 1px);
+  background-size: 128px 128px, 32px 32px, 32px 32px;
+  font-family: 'VT323', ui-monospace, monospace;
+  color: var(--ink);
+  font-size: 22px;
+  letter-spacing: 1px;
+  -webkit-font-smoothing: none;
+}
+
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.brand {
+  font-family: 'Press Start 2P', system-ui, monospace;
+  font-size: 20px; line-height: 1.4;
+  color: var(--orange);
+  text-shadow: 2px 2px 0 var(--orange-deep), 4px 4px 0 var(--yellow);
+}
+.brand .sub {
+  display: block; font-size: 10px; color: var(--orange-deep);
+  letter-spacing: 4px; margin-top: 8px; text-shadow: none;
+}
+.coin-counter {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--orange-deep);
+  position: relative;
+}
+.coin-counter::after {
+  content: ''; position: absolute; inset: -1px -1px auto auto; width: 6px; height: 6px;
+  background: var(--yellow); box-shadow: -2px 0 0 var(--yellow), 0 2px 0 var(--yellow);
+}
+.coin-counter .amt {
+  font-family: 'Press Start 2P', monospace;
+  color: var(--yellow); font-size: 14px;
+}
+
+/* ---------- Stats strip ---------- */
+.stats-strip {
+  display: flex; flex-wrap: wrap; gap: 24px;
+  justify-content: space-around; align-items: center;
+  padding: 14px 20px;
+  border: 2px solid var(--ink);
+  background: var(--parchment);
+  margin-bottom: 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.stat { display: inline-flex; align-items: center; gap: 10px; }
+.stat-label { font-family: 'Press Start 2P', monospace; font-size: 10px; color: var(--ink); }
+.stat-value { font-family: 'Press Start 2P', monospace; font-size: 14px; color: var(--orange-deep); }
+
+/* ---------- Notepad ---------- */
+.notepad {
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  position: relative;
+  padding: 72px 24px 24px;
+  margin-bottom: 24px;
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(43, 29, 20, 0.07) 31px 32px);
+}
+.notepad .binding {
+  position: absolute; top: 0; left: 0; right: 0; height: 44px;
+  background: var(--orange);
+  border-bottom: 3px solid var(--orange-deep);
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 24px;
+}
+.notepad .binding .hole {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--parchment);
+  box-shadow: inset 2px 2px 0 var(--ink);
+}
+.greeting {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 var(--orange);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--orange);
+  position: relative;
+  min-height: 32px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.greeting .typed {
+  display: inline-block;
+  animation: type 2s steps(20, end) both;
+  overflow: hidden; white-space: nowrap; width: 0;
+}
+.greeting .caret {
+  display: inline-block; width: 12px; height: 20px;
+  background: var(--orange); vertical-align: middle;
+  animation: blink 1s steps(2) infinite;
+  box-shadow: 0 0 8px var(--yellow);
+}
+@keyframes type { to { width: 20ch; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+.tasks { list-style: none; }
+.task {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--orange);
+  cursor: pointer;
+  user-select: none;
+  font-size: 22px;
+}
+.task .check {
+  width: 22px; height: 22px;
+  border: 2px solid var(--ink);
+  background: var(--cream);
+  position: relative; flex: 0 0 22px;
+  transition: background .1s;
+}
+.task.checked .check { background: var(--orange); border-color: var(--orange-deep); }
+.task.checked .check::after {
+  content: ''; position: absolute;
+  left: 4px; top: 10px;
+  width: 4px; height: 4px; background: var(--ink);
+  box-shadow:
+    4px 0 0 var(--ink),
+    4px -4px 0 var(--ink),
+    8px -4px 0 var(--ink),
+    8px -8px 0 var(--ink),
+    12px -8px 0 var(--ink);
+}
+.task.checked .label { text-decoration: line-through; color: var(--shadow); }
+.task .label { flex: 1; }
+.task .reward {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px; color: var(--orange-deep);
+  padding: 2px 6px; background: var(--cream);
+  border: 1px solid var(--orange-deep);
+}
+
+/* ---------- Modules ---------- */
+.section-h {
+  font-family: 'Press Start 2P', monospace; font-size: 12px;
+  color: var(--ink); margin: 24px 4px 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-h::after { content: ''; flex: 1; height: 2px; background: var(--ink); }
+
+.modules {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+}
+.panel {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  outline: 3px solid var(--orange);
+  outline-offset: -6px;
+  position: relative;
+  padding: 28px 18px 18px;
+  min-height: 140px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.panel::before, .panel::after {
+  content: ''; position: absolute; width: 4px; height: 4px; background: var(--cream);
+}
+.panel::before { top: -2px; left: -2px; box-shadow: 2px 0 0 var(--ink), 0 2px 0 var(--ink); }
+.panel::after  { top: -2px; right: -2px; box-shadow: -2px 0 0 var(--ink), 0 2px 0 var(--ink); }
+
+.panel-title {
+  position: absolute; top: -14px; left: 16px;
+  background: var(--parchment);
+  border: 2px solid var(--ink);
+  padding: 2px 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px; color: var(--ink);
+  letter-spacing: 1px;
+}
+.panel-metric {
+  font-family: 'Press Start 2P', monospace;
+  color: var(--orange-deep);
+  font-size: 22px;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 0 var(--yellow);
+}
+.panel-line { color: var(--shadow); font-size: 20px; line-height: 1.3; }
+
+/* Terminal */
+.terminal {
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  outline: 3px solid var(--orange);
+  outline-offset: -6px;
+  padding: 28px 18px 18px;
+  position: relative;
+  color: var(--yellow);
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  min-height: 140px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--ink);
+  background-image: repeating-linear-gradient(0deg, transparent 0 1px, rgba(255,255,255,0.03) 1px 2px);
+}
+.terminal .panel-title { background: var(--ink); color: var(--yellow); border-color: var(--orange); }
+.terminal::before {
+  content: ''; position: absolute;
+  left: 8px; top: 24px; bottom: 16px; width: 4px;
+  background: var(--orange);
+}
+.terminal-body { padding-left: 14px; }
+.terminal-body .line { opacity: 0; animation: fade .3s forwards; }
+.terminal-body .line.l1 { animation-delay: .4s; }
+.terminal-body .line.l2 { animation-delay: .9s; }
+.terminal-body .line.l3 { animation-delay: 1.4s; }
+.terminal-body .line.l4 { animation-delay: 1.9s; }
+@keyframes fade { to { opacity: 1; } }
+.terminal .caret {
+  display: inline-block; width: 10px; height: 18px;
+  background: var(--orange); vertical-align: middle; margin-left: 4px;
+  animation: blink 1s steps(2) infinite;
+  box-shadow: 0 0 6px var(--yellow);
+}
+
+/* ---------- Tomorrow sticky ---------- */
+.tomorrow {
+  background: var(--orange);
+  border: 2px solid var(--ink);
+  padding: 18px;
+  color: var(--cream);
+  box-shadow: 6px 6px 0 var(--orange-deep);
+  position: relative;
+}
+.tomorrow::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  border-width: 0 20px 20px 0;
+  border-style: solid;
+  border-color: transparent var(--parchment) transparent transparent;
+}
+.tomorrow-title {
+  font-family: 'Press Start 2P', monospace; font-size: 12px;
+  color: var(--cream); margin-bottom: 10px;
+  text-shadow: 1px 1px 0 var(--orange-deep);
+}
+.tomorrow ul { list-style: none; }
+.tomorrow li { padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.4); font-size: 20px; }
+.tomorrow .add {
+  margin-top: 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px; color: var(--cream);
+  padding: 8px 10px; background: var(--orange-deep); border: 2px solid var(--ink);
+  cursor: pointer; width: 100%;
+}
+
+/* ---------- Grid Citizens (character row) ---------- */
+.char-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.char-slot {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  outline: 2px solid var(--orange);
+  outline-offset: -4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 6px 8px;
+  position: relative;
+  min-height: 120px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.char-slot .star {
+  position: absolute; top: 4px; right: 4px;
+  width: 8px; height: 8px; background: var(--orange-deep);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.char-sprite {
+  width: 56px; height: 56px;
+  background: var(--ink);
+  position: relative;
+  border-radius: 2px;
+  box-shadow:
+    inset -4px -4px 0 rgba(90,56,33,0.6),
+    0 0 14px rgba(255, 107, 26, 0.4);
+  margin-bottom: 8px;
+}
+/* eyes */
+.char-sprite::before {
+  content: '';
+  position: absolute; left: 14px; top: 16px;
+  width: 4px; height: 4px; background: var(--orange);
+  box-shadow:
+    0 0 6px var(--yellow),
+    14px 0 0 var(--orange),
+    14px 0 6px var(--yellow);
+}
+/* chest circuit */
+.char-sprite::after {
+  content: '';
+  position: absolute; left: 24px; bottom: 10px;
+  width: 8px; height: 8px;
+  background: var(--orange);
+  box-shadow:
+    0 0 8px var(--yellow),
+    0 -6px 0 1px var(--orange),
+    0 -6px 6px 2px rgba(255, 209, 102, 0.6);
+}
+.char-slot .char-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px; color: var(--ink);
+  letter-spacing: 0.5px;
+}
+.char-slot.locked .char-sprite {
+  background: var(--ink);
+  box-shadow: inset -4px -4px 0 rgba(90,56,33,0.4);
+}
+.char-slot.locked .char-sprite::before { display: none; }
+.char-slot.locked .char-sprite::after {
+  content: '?';
+  background: transparent;
+  color: var(--orange);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  width: auto; height: auto;
+  left: 0; right: 0; top: 0; bottom: 0;
+  display: grid; place-items: center;
+  box-shadow: none;
+  text-shadow: 0 0 6px var(--yellow);
+}
+.char-slot.locked .char-name { color: var(--shadow); opacity: 0.6; }
+
+/* ---------- Small helpers ---------- */
+.row-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .modules { grid-template-columns: 1fr; }
+  .row-2 { grid-template-columns: 1fr; }
+  .brand { font-size: 14px; }
+  .brand .sub { font-size: 7px; letter-spacing: 2px; }
+  .greeting { font-size: 13px; min-height: 22px; }
+  .panel-metric { font-size: 16px; }
+  .char-grid { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); }
+  .stats-strip { gap: 12px; padding: 10px 14px; }
+  .stat-label { font-size: 8px; }
+  .stat-value { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <div class="topbar">
+    <div class="brand">
+      RICHH MINDED STUDIO
+      <span class="sub">MORNING DASHBOARD</span>
+    </div>
+    <div class="coin-counter">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="9" fill="#2B1D14" stroke="#FFD166" stroke-width="1"/>
+        <circle cx="10" cy="10" r="4" fill="#FF6B1A"/>
+        <circle cx="10" cy="10" r="2" fill="#FFD166"/>
+        <circle cx="10" cy="2" r="1" fill="#FF6B1A"/>
+        <circle cx="10" cy="18" r="1" fill="#FF6B1A"/>
+        <circle cx="2" cy="10" r="1" fill="#FF6B1A"/>
+        <circle cx="18" cy="10" r="1" fill="#FF6B1A"/>
+      </svg>
+      <span class="amt">1,248</span>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat">
+      <span class="stat-label">STREAK</span>
+      <span class="stat-value">14D</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">FLAME</span>
+      <span class="stat-value">1,248</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">UNLOCKED</span>
+      <span class="stat-value">08 / 50</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">POSTED TODAY</span>
+      <span class="stat-value">02</span>
+    </div>
+  </div>
+
+  <div class="notepad">
+    <div class="binding">
+      <span class="hole"></span><span class="hole"></span><span class="hole"></span>
+      <span class="hole"></span><span class="hole"></span><span class="hole"></span>
+      <span class="hole"></span><span class="hole"></span>
+    </div>
+    <div class="greeting"><span class="typed">GOOD MORNING, RICHH</span><span class="caret"></span></div>
+    <ul class="tasks">
+      <li class="task checked"><span class="check"></span><span class="label">Record intro for Tuesday reel</span><span class="reward">+1 FLAME</span></li>
+      <li class="task checked"><span class="check"></span><span class="label">Post yesterday's edit to TikTok</span><span class="reward">+1 FLAME</span></li>
+      <li class="task"><span class="check"></span><span class="label">Follow up with vendor on bulk tees</span><span class="reward">+1 FLAME</span></li>
+      <li class="task"><span class="check"></span><span class="label">Approve 3 insights for repost queue</span><span class="reward">+1 FLAME</span></li>
+      <li class="task"><span class="check"></span><span class="label">Draft outfit lineup for weekend drop</span><span class="reward">+2 FLAME</span></li>
+    </ul>
+  </div>
+
+  <div class="section-h">MODULES</div>
+  <div class="modules">
+    <div class="panel">
+      <div class="panel-title">MARKETING</div>
+      <div class="panel-metric">4 SCHEDULED</div>
+      <div class="panel-line">next post · 2h 14m</div>
+      <div class="panel-line">top performing · Mon reel @ 12.4K</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">RESALE / VENDOR</div>
+      <div class="panel-metric">$1,840</div>
+      <div class="panel-line">7 orders awaiting ship</div>
+      <div class="panel-line">vendor restock · 3 days</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">CONTENT QUEUE</div>
+      <div class="panel-metric">12 DRAFTS</div>
+      <div class="panel-line">3 ready to publish</div>
+      <div class="panel-line">2 flagged for repost</div>
+    </div>
+    <div class="terminal">
+      <div class="panel-title">TERMINAL</div>
+      <div class="terminal-body">
+        <div class="line l1">&gt; bot online.</div>
+        <div class="line l2">&gt; pulled 24 insights overnight.</div>
+        <div class="line l3">&gt; re-queued 2 top performers.</div>
+        <div class="line l4">&gt; awaiting approval on 3 drafts.<span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-2" style="margin-top:24px;">
+    <div>
+      <div class="section-h">GRID CITIZENS · 8 / 50 UNLOCKED</div>
+      <div class="char-grid">
+        <div class="char-slot"><div class="star"></div><div class="char-sprite"></div><div class="char-name">PRODUCER</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">CHEF</div></div>
+        <div class="char-slot"><div class="star"></div><div class="char-sprite"></div><div class="char-name">DJ</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">EDITOR</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">BARBER</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">SKATER</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">BOXER</div></div>
+        <div class="char-slot"><div class="char-sprite"></div><div class="char-name">CODER</div></div>
+        <div class="char-slot locked"><div class="char-sprite"></div><div class="char-name">???</div></div>
+        <div class="char-slot locked"><div class="char-sprite"></div><div class="char-name">???</div></div>
+        <div class="char-slot locked"><div class="char-sprite"></div><div class="char-name">???</div></div>
+        <div class="char-slot locked"><div class="char-sprite"></div><div class="char-name">???</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-h">TOMORROW</div>
+      <div class="tomorrow">
+        <div class="tomorrow-title">TOMORROW</div>
+        <ul>
+          <li>Edit and queue Thursday reel</li>
+          <li>Ship 5 orders before 2pm</li>
+          <li>DM 3 collabs</li>
+        </ul>
+        <button class="add">+ ADD TASK</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.task').forEach(t => {
+  t.addEventListener('click', () => t.classList.toggle('checked'));
+});
+document.querySelector('.tomorrow .add')?.addEventListener('click', () => {
+  const li = document.createElement('li');
+  li.textContent = 'New task — type on desktop';
+  document.querySelector('.tomorrow ul').appendChild(li);
+});
+</script>
+</body>
+</html>
